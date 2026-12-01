@@ -96,6 +96,7 @@ def render(dirname, argdir = 0, unitspersample = 100.0, big = False, velocity = 
             calibration=[0.0, 0.0, 0.0],
             gravity=Gravity,
         ),
+        adjust.AccelMovingAverage(window=10),
         process.GenerateSpeedsFromAccelerometer(),
         adjust.InitialVelocity(velocity),
         process.GeneratePositionsFromSpeed(),
